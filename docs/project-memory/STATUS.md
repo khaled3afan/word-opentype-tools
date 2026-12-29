@@ -1,6 +1,7 @@
 # Project status
 
 ## Completed and verified
+- 2026-12-29: Generated a macro-free A4 DOCX fixture with a numbered ribbon sketch, two fonts (installed Qomra and free Alkalami), and four rows per font. Source: `tests/make_fixture.py` (requires `python-docx` and `lxml`). Automated XML assertions passed for feature IDs, complex-script font, OpenType compatibility setting, and no macros/embedded objects. Local HarfBuzz shaping of the Qomra specimen produced distinct default/SS01/SS02/both glyph sequences. This is not a Word runtime test. Fixture delivered to the user for testing in their installed desktop Word.
 - 2026-12-29: Public repository created under `khaled3afan/word-opentype-tools` on `main`, with bilingual description, discovery topics, and a bilingual README. No release yet.
 
 ## Not yet verified
@@ -8,8 +9,7 @@
 - No installable template, binary, signed package, or Windows runtime testing yet. License to be finalized before publishing code for reuse.
 
 ## Next step
-1. Design a compact ribbon with 20 numbered toggles (SS01–SS20); no font-specific translated names. Include ligature and contextual alternate controls and reset.
-2. Build a macro-free A4 DOCX comparison using SIL Alkalami (free OFL) specimen: `ج ججج ح ححح خ خخخ اَ اُ اِ باَ باُ باِ`. Four rows: default, SS07, SS08, both. Set complex-script font and RTL; use individual `w14:styleSet` IDs 7 and 8, not VBA bit values. Verify actual Word rendering on user's installed version and a supported desktop version; save/reopen and inspect both IDs.
+1. Obtain the user's screenshot of the four Qomra rows in desktop Word; verify save/reopen and inspect both feature IDs. Use the optional Alkalami comparison if needed (free OFL; SS07 and SS08 are independent). Test a supported Word build too; the cloud computer has no desktop Word runtime.
 3. Only after the proof, build a RibbonX/VBA add-in prototype and test installation and removal in clean Word profile. Do not instruct users to disable macro protection.
 
 ## Decisions and constraints
